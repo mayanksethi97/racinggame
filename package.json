@@ -1,0 +1,33 @@
+{
+  "name": "racinggame",
+  "version": "1.0.0",
+  "description": "Delhi Rush, a single-player 3D street racer",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayanksethi97/racinggame.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mayanksethi97/racinggame/issues"
+  },
+  "homepage": "https://github.com/mayanksethi97/racinggame#readme",
+  "dependencies": {
+    "@fontsource/anton": "^6.0.0",
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "lucide": "^1.96.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}

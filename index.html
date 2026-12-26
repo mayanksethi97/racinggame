@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <title>Delhi Rush • Apex India</title>
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <main id="home">
+      <header>
+        <div class="brand"><i></i><i></i><i></i>APEX INDIA</div>
+        <nav>
+          <button id="help" aria-label="How to play" title="How to play">
+            <b data-lucide="gamepad-2"></b></button
+          ><button class="sound" aria-label="Toggle sound"></button
+          ><button id="full" title="Fullscreen" aria-label="Fullscreen">
+            <b data-lucide="maximize"></b>
+          </button>
+        </nav>
+      </header>
+      <section class="menu">
+        <h1>DELHI<br /><em>RUSH</em></h1>
+        <button id="route">
+          <b data-lucide="map-pin"></b><span></span><small></small
+          ><b data-lucide="chevron-down"></b>
+        </button>
+        <button id="start" class="cta">
+          <b data-lucide="flag"></b>START RACE<b
+            data-lucide="chevrons-right"
+          ></b>
+        </button>
+        <button id="garage" class="cta secondary">
+          <b data-lucide="warehouse"></b>GARAGE<b
+            data-lucide="chevron-right"
+          ></b>
+        </button>
+      </section>
+      <footer>
+        <div>
+          <b data-lucide="trophy"></b
+          ><span>PERSONAL BEST<strong id="best"></strong></span>
+        </div>
+        <button id="ride">
+          <b data-lucide="car-front"></b
+          ><span>SELECTED CAR<strong id="carName"></strong></span
+          ><b data-lucide="pencil"></b>
+        </button>
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div class="row">
+        <div id="rank"></div>
+        <div id="distance"></div>
+        <button id="pause" aria-label="Pause">
+          <b data-lucide="pause"></b>
+        </button>
+      </div>
+      <progress max="1" value="0"></progress>
+      <div id="notice"></div>
+      <div id="gauges">
+        <div>
+          <b data-lucide="fuel"></b
+          ><meter min="0" max="100" low="25" optimum="90"></meter
+          ><span id="fuel"></span>
+        </div>
+        <div><strong id="speed"></strong> KM/H</div>
+      </div>
+      <div id="touch">
+        <button data-key="ArrowLeft">❮</button
+        ><button data-key="ArrowRight">❯</button
+        ><button data-key="ArrowDown">BRAKE</button
+        ><button data-key="ArrowUp">GAS</button>
+      </div>
+    </div>
+    <dialog><article></article></dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

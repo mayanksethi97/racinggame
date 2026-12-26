@@ -1,0 +1,509 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --y: #ffda27;
+  --pad: 5vw;
+  color: white;
+  font:
+    600 16px Barlow,
+    sans-serif;
+  background: #090a0c;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+#home,
+#world,
+#hud {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#home {
+  background:
+    linear-gradient(
+      0deg,
+      #050609ee,
+      transparent 22%,
+      transparent 88%,
+      #08080969
+    ),
+    linear-gradient(90deg, #050609a8, transparent 57%),
+    url(/delhi.png) center/100% 100% no-repeat;
+}
+button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: 0.16s;
+}
+button:hover {
+  filter: brightness(1.18);
+  color: var(--y);
+}
+button:active {
+  scale: 0.97;
+}
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+header,
+footer,
+.row,
+#gauges,
+#touch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 4.6vh;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  transform: skew(-13deg);
+  font: 800 24px "Barlow Condensed";
+  letter-spacing: 1px;
+}
+i {
+  width: 9px;
+  height: 24px;
+  transform: skew(-16deg);
+  background: #ff792b;
+  margin-right: 4px;
+}
+i + i {
+  background: white;
+}
+i + i + i {
+  background: #38c172;
+  margin-right: 13px;
+}
+nav {
+  display: flex;
+  gap: 12px;
+}
+nav button,
+#pause,
+.close,
+.sound {
+  width: 46px;
+  height: 46px;
+  background: #1010129e;
+  border: 1px solid #ffffff57;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+}
+svg {
+  width: 22px;
+  height: 22px;
+}
+.menu {
+  position: absolute;
+  top: 49%;
+  left: var(--pad);
+  transform: translateY(-50%);
+  width: min(28vw, 40vh, 355px);
+}
+h1,
+h2,
+#speed,
+#notice {
+  font: 400 min(13.8vh, 10.4vw)/0.98 Anton;
+  letter-spacing: -0.035em;
+  transform: skew(-10deg);
+  margin: 0;
+}
+h1 {
+  margin-left: 6%;
+  text-shadow: 0 5px 20px #0005;
+}
+em {
+  font-style: normal;
+  color: var(--y);
+  position: relative;
+}
+em:after {
+  content: "";
+  position: absolute;
+  left: 103%;
+  top: 17%;
+  width: 0.36em;
+  height: 69%;
+  background: linear-gradient(
+    90deg,
+    var(--y) 30%,
+    transparent 30% 42%,
+    #ffda2799 42% 65%,
+    transparent 65% 77%,
+    #ffda2744 77%
+  );
+  transform: skew(-13deg);
+}
+#route {
+  margin: 3.3vh 0 4.4vh;
+  gap: 9px;
+  font-size: clamp(14px, 1.35vw, 21px);
+  white-space: nowrap;
+  text-shadow: 0 2px 5px black;
+}
+#route svg:first-child,
+footer svg {
+  color: var(--y);
+}
+#route svg:last-child,
+#ride svg:last-child {
+  width: 16px;
+  color: #ddd;
+}
+small {
+  font-size: 0.75em;
+  letter-spacing: 1px;
+  color: #ddd;
+}
+#route small:before {
+  content: "•";
+  margin-right: 9px;
+}
+.cta {
+  width: 100%;
+  height: clamp(45px, 7.5vh, 72px);
+  background: var(--y);
+  color: #101010;
+  font: 800 clamp(19px, 2.95vh, 30px) "Barlow Condensed";
+  letter-spacing: 1px;
+  transform: skew(-8deg);
+  border-radius: 5px;
+  padding: 0 8%;
+  gap: 6%;
+}
+.cta svg:last-child {
+  margin-left: auto;
+  stroke-width: 3;
+}
+.cta:hover {
+  color: black;
+  translate: 4px;
+  background: #ffe462;
+}
+.secondary {
+  background: #17191dbc;
+  border: 1px solid #ffffff70;
+  color: white;
+  margin-top: 1.6vh;
+}
+.secondary:hover,
+.choice:hover {
+  background: #343538;
+  color: white;
+}
+footer,
+#gauges {
+  top: auto;
+  bottom: 5vh;
+}
+footer > *,
+#gauges > div {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+}
+footer span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #ccc;
+}
+footer strong {
+  display: block;
+  color: white;
+  font: 800 22px "Barlow Condensed";
+  letter-spacing: 0.6px;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+footer svg {
+  width: 28px;
+  height: 28px;
+}
+dialog {
+  width: min(92vw, 490px);
+  max-height: 94dvh;
+  overflow: auto;
+  border: 1px solid #ffffff36;
+  background: #131519f7;
+  color: white;
+  padding: 28px;
+  border-radius: 14px;
+  touch-action: pan-y;
+}
+dialog::backdrop {
+  backdrop-filter: blur(9px);
+  background: #03050898;
+}
+.close {
+  position: absolute;
+  right: 20px;
+  top: 19px;
+  width: 38px;
+  height: 38px;
+}
+h2 {
+  font-size: 36px;
+  letter-spacing: 0;
+  margin-bottom: 26px;
+}
+.choice {
+  border: 1px solid #ffffff33;
+  background: #ffffff07;
+  padding: 14px;
+  border-radius: 6px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.choice.selected,
+.selected {
+  color: var(--y);
+  border-color: var(--y);
+  background: #ffda270c;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 10px;
+}
+#preview {
+  width: 100%;
+  height: min(23vh, 185px);
+  display: block;
+}
+p {
+  line-height: 1.5;
+  color: #ddd;
+}
+p b {
+  color: var(--y);
+}
+.colors,
+.tunes {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0;
+  justify-content: center;
+}
+.colors button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #ffffff55;
+}
+.colors .selected {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.tunes button {
+  padding: 8px 11px;
+  border: 1px solid;
+  border-radius: 4px;
+}
+dialog .cta {
+  height: 52px;
+  font-size: 21px;
+}
+#hud {
+  pointer-events: none;
+  text-shadow: 0 2px 6px black;
+  background: linear-gradient(#0007, transparent 20%, transparent 71%, #0008);
+}
+#hud button {
+  pointer-events: auto;
+}
+.row,
+#gauges {
+  font: 800 23px "Barlow Condensed";
+  gap: 18px;
+}
+#distance {
+  margin-left: auto;
+}
+progress {
+  position: absolute;
+  top: calc(4.6vh + 55px);
+  left: 5%;
+  width: 90%;
+  height: 5px;
+  accent-color: var(--y);
+}
+#notice {
+  position: absolute;
+  top: 24%;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(22px, 4vw, 60px);
+  letter-spacing: 1px;
+  color: var(--y);
+}
+#speed {
+  font-size: 60px;
+}
+meter {
+  width: 14vw;
+  height: 25px;
+}
+#touch {
+  display: none;
+  top: auto;
+  bottom: 3vh;
+  gap: 8px;
+}
+#touch button {
+  background: #111b;
+  border: 1px solid #fff9;
+  border-radius: 16px;
+  width: min(20vw, 90px);
+  height: 65px;
+}
+#touch button:last-child {
+  background: #ffda27db;
+  color: black;
+}
+#touch button:nth-child(3) {
+  margin-left: auto;
+}
+@media (pointer: coarse), (max-width: 800px) {
+  #touch {
+    display: flex;
+  }
+  #gauges {
+    bottom: calc(4vh + 65px);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #home {
+    background:
+      linear-gradient(
+        #090a0c 14%,
+        transparent 29%,
+        transparent 50%,
+        #090a0c 69%
+      ),
+      url(/delhi.png) 93% 32% / auto 56% no-repeat,
+      #090a0c;
+  }
+  .menu {
+    top: 13%;
+    transform: none;
+    width: 90%;
+    height: 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  h1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: min(14vw, 8vh);
+    margin: 0 0 0 3%;
+  }
+  #route {
+    margin: 0 auto 2vh;
+    font-size: 17px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  i {
+    height: 18px;
+    width: 6px;
+  }
+  nav {
+    gap: 6px;
+  }
+  nav button,
+  nav .sound {
+    height: 36px;
+    width: 36px;
+  }
+  footer strong {
+    font-size: 17px;
+  }
+  footer span {
+    font-size: 9px;
+  }
+  footer > * {
+    gap: 7px;
+  }
+  footer svg {
+    width: 20px;
+  }
+  .row,
+  #gauges {
+    font-size: 16px;
+    gap: 9px;
+  }
+  #speed {
+    font-size: 40px;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .menu {
+    top: 51%;
+    width: 33vw;
+  }
+  h1 {
+    font-size: 13vh;
+  }
+  .cta {
+    height: 9vh;
+    font-size: 17px;
+  }
+  footer strong {
+    font-size: 15px;
+  }
+  footer span {
+    font-size: 9px;
+  }
+  nav button,
+  nav .sound {
+    width: 34px;
+    height: 34px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  #route {
+    margin: 2vh 0;
+    font-size: 13px;
+  }
+  #speed {
+    font-size: 32px;
+  }
+}
+h1 {
+  transform: skew(-10deg) scaleX(1.14);
+  transform-origin: left;
+}
+em:after {
+  left: 107%;
+  height: 57%;
+  top: 21%;
+}
